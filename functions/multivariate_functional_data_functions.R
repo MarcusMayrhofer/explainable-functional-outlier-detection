@@ -78,7 +78,7 @@ shapley.mfd <- function(fdobj, par = NULL, method = "mmle",
       W_seq <- inprod(X_basis, X_basis, rng = time_seq[t_iter:(t_iter+1)])
       shv[,t_iter,] <- robustmatrix::matrixShapley(X = X_coef, 
                                                    mu = par_X$mu, 
-                                                   cov_row = par_X$cov_row_inv%*% W_inv  %*% W_seq, 
+                                                   cov_row = W_seq %*% W_inv %*% par_X$cov_row_inv, 
                                                    cov_col = par_X$cov_col_inv,
                                                    inverted = TRUE, 
                                                    type = "col")

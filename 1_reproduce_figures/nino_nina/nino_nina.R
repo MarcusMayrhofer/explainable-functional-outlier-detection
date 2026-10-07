@@ -336,7 +336,7 @@ X_eval_bind <- bind_rows(
 
 # Flag periods not in the MMCD reweighted h-subset as outliers; relabel stations for plotting
 plt_overview_data <- X_eval_bind %>%
-  mutate(outlier = if_else(period %in% dimnames(X)[[3]][par_fd_mmcd$h_subset_reweighted],
+  mutate(outlier = if_else(period %in% dimnames(X)[[3]][(sqrt(par_fd_mmcd$md) < quant_fd)],
                            "Regular",
                            "Outlier"),
          station = factor(station, labels = c("Niño 1+2", "Niño 3", "Niño 3.4", "Niño 4")))
@@ -434,7 +434,7 @@ X_shapley_and_eval <- left_join(left_join(left_join(X_eval2_long, shv_cell_long2
 
 # Faceted overlay: every outlier period, its curves coloured by signed Shapley contribution (clipped at the 90% quantile).
 p_shapley_lines_outliers <- ggplot(X_shapley_and_eval %>%
-         filter(!(Period %in% dimnames(X)[[3]][par_fd_mmcd$h_subset_reweighted])) %>%
+         filter(!(Period %in% dimnames(X)[[3]][(sqrt(par_fd_mmcd$md) < quant_fd)])) %>%
          mutate(shv = ifelse(shv > quantile(shv, 0.90), quantile(shv, 0.90), shv),
                 shv = ifelse(shv < 0, 0, shv), 
                 shv_sign = shv*sign) ,
