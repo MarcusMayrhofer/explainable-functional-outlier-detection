@@ -367,7 +367,7 @@ plt_overview_smooth2 <- ggplot() +
   scale_color_manual(values = c("#2166AC", "#B2182B", "black"), 
                      labels = c("La Niña", "El Niño", "Neutral\nState")) + 
   labs(x = "Month", 
-       y = "Sea surface temperatue", 
+       y = "Sea surface temperature", 
        color = "    Type")+
   scale_x_date(date_labels = "%b", date_breaks = "1 month", expand= c(0,1)) +
   theme_classic() + 
@@ -446,7 +446,7 @@ p_shapley_lines_outliers <- ggplot(X_shapley_and_eval %>%
                         midpoint = 0, na.value = "transparent")  +    
   theme_classic() + 
   labs(x = "Month", 
-       y = "Sea surface temperatue")+
+       y = "Sea surface temperature")+
   scale_x_date(date_labels = "%b", date_breaks = "1 month", expand= c(0,5)) +
   coord_cartesian(clip = 'off') +
   theme(panel.spacing = unit(0.5, "lines"), 
@@ -455,8 +455,7 @@ p_shapley_lines_outliers <- ggplot(X_shapley_and_eval %>%
         axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))
 p_shapley_lines_outliers
 ggsave(filename = "plots/shapley_lines_outliers.pdf", plot = p_shapley_lines_outliers, height = 5, width = 9.5)
-
-
+# ggsave(filename = "plots/shapley_lines_outliers.eps", plot = p_shapley_lines_outliers, device = cairo_ps, height = 5, width = 9.5)
 
 # Same Shapley overlay but restricted to two periods
 p_shapley_lines <- ggplot(X_shapley_and_eval %>%
@@ -483,7 +482,7 @@ p_shapley_lines <- ggplot(X_shapley_and_eval %>%
                         midpoint = 0, na.value = "transparent")  +    
   theme_classic() + 
   labs(x = "Month", 
-       y = "Sea surface temperatue")+
+       y = "Sea surface temperature")+
   scale_x_date(date_labels = "%b", date_breaks = "1 month", expand= c(0,5)) +
   coord_cartesian(clip = 'off') +
   theme(panel.spacing = unit(4, "lines"), 
